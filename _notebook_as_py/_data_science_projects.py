@@ -206,7 +206,7 @@
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # The following code snippet uses `mlflow.autolog` to automatically track the cross-validation of a `RandomForestRegressor` on a diabetes dataset.
 
-# %% slideshow={"slide_type": "-"} code_folding=[]
+# %% code_folding=[] slideshow={"slide_type": "-"}
 import mlflow
 from sklearn.model_selection import train_test_split
 from sklearn.datasets import load_diabetes

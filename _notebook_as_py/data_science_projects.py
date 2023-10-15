@@ -27,7 +27,7 @@
 #     - `Hochstelltaste + Leertaste`: Eine Folie zurück.
 #     - `Strg + Enter`: Laden eines interaktiven Plots.
 #     - `Alt + r`: Aktivieren bzw. Deaktivieren der Präsentation.
-#     - Falls ein interaktive Plot bei Ausführung einer Code Zelle nicht richtig positioniert ist, deaktiviere und aktiviere Sie die Präsentation indem sie zwei Mal `Alt + r` drücken.
+#     - Falls ein interaktive Plot bei Ausführung einer Code Zelle nicht richtig positioniert ist, deaktivieren und aktivieren Sie die Präsentation indem sie zwei Mal `Alt + r` drücken.
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # <div align="center" style="font-size:60px;">

@@ -27,7 +27,7 @@
 #     - `Hochstelltaste + Leertaste`: Eine Folie zurück.
 #     - `Strg + Enter`: Laden eines interaktiven Plots.
 #     - `Alt + r`: Aktivieren bzw. Deaktivieren der Präsentation.
-#     - Falls ein interaktive Plot bei Ausführung einer Code Zelle nicht richtig positioniert ist, deaktiviere und aktiviere Sie die Präsentation indem sie zwei Mal `Alt + r` drücken.
+#     - Falls ein interaktive Plot bei Ausführung einer Code Zelle nicht richtig positioniert ist, deaktivieren und aktivieren Sie die Präsentation indem sie zwei Mal `Alt + r` drücken.
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # <div align="center" style="font-size:60px;">
@@ -93,7 +93,7 @@
 # %% [markdown] slideshow={"slide_type": "slide"}
 # **Illustration des Zusammenhangs zwischen Zeitreihendaten und -prozess**
 
-# %% slideshow={"slide_type": "fragment"} hide_input=false
+# %% hide_input=false slideshow={"slide_type": "fragment"}
 %matplotlib ipympl
 from plv.plot import data_vs_process
 data_vs_process(figsize=(14, 6.5))
@@ -198,11 +198,12 @@ data_vs_process(figsize=(14, 6.5))
 # print(y)
 # ```
 
-# %% slideshow={"slide_type": "fragment"} cell_style="center"
+# %% cell_style="center" slideshow={"slide_type": "fragment"}
 import numpy as np
 
 (c, a) = (0, 0.5)
 T = 10
+
 u = np.random.normal(size=T)
 y = np.zeros(T)
 
@@ -345,7 +346,7 @@ forecast_inflation(dummy=True, figsize=(16, 5.4))
 #
 # - Wir haben den Zusammenhang zwischen einem Zeitreihenprozess und -daten illustriert.
 #
-# - Wir haben die Definition der (schwache) Stationarität kennen gelernt.
+# - Wir haben die Definition der (schwachen) Stationarität kennen gelernt.
 # - Wir haben den (linearen) AR(1) Prozess kennengelernt und untersucht wann er stationär ist.
 # - Durch eine praktische Anwendung des AR(1) Prozess anhand der Modellierung der Inflationsrate haben wir das Konzept der Stationarität weiter vertieft und kritisch hinterfragt.
 #
