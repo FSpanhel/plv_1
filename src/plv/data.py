@@ -7,10 +7,11 @@ max_inflation = "2023-02-01"
 
 def load_verbraucherpreisindex(
     filter_columns: None | list[str] = ["vpi", "inflation"],
-    start_date: None | dt.date = dt.date(1996, 1, 1)
+    start_date: None | dt.date = dt.date(1996, 1, 1),
+    path: str = "data/verbraucherpreisindex.csv",
 ):
     vpi = pd.read_csv(
-        "data/verbraucherpreisindex.csv",
+        path,
         delimiter=";", decimal=",", na_values="."
     ).convert_dtypes()
 
