@@ -1,9 +1,40 @@
+[project]
+name = "azr"
+version = "0.1.0"
+description = "Slides used for the module Angewandte Zeitreihen at the Munich University of Applied Sciences"
+readme = "README.md"
+authors = [
+    { name = "Spanhel, Fabian", email = "spanhel@hm.edu" }
+]
+requires-python = ">=3.10"
+# uv run jupyter notebook --no-browser
+dependencies = [
+    "pandas",
+    "matplotlib",
+    # In general, notebook should be smaller than 7 so that jupyter_contrib_nbextensions and rise can be used
+    # Note: nbclassic is not compatible with jupyter_contrib_nbextensions
+    # Rise support for notebook >=7 exists but has strong limitations at the moment
+    "notebook<7",
+    "jupytext",
+    "jupyter_contrib_nbextensions",
+    "rise",
+]
+
+[tool.uv]
+constraint-dependencies = [
+    # pkg_resources will be removed in setuptools>=81 which is import by jupyter_contrib_core (used by jupyter contrib nbextension)
+    "setuptools<81",
+    # jupyter-server has to be constrained because >1 leads to forbidden errors when viewing notebook folders
+    # note that jupyter-nbextensions-configurator>0.6.3 uses juypter_server>1
+    "jupyter-server<2",    
+]
+
 [build-system]
-# AVOID CHANGING REQUIRES: IT WILL BE UPDATED BY PYSCAFFOLD!
-requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5"]
+requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools_scm]
-# For smarter version schemes and other configuration options,
-# check out https://github.com/pypa/setuptools_scm
-version_scheme = "no-guess-dev"
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
