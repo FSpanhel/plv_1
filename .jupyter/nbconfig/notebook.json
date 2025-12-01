@@ -1,10 +1,26 @@
 {
+    "load_extensions": {
+        "toc2/main": true
+  },
     "rise": {
       "enable_chalkboard": true,
+      "theme": "sky",
       "transition": "slide",
       "slideNumber": "c/t",
       "width": "100%",
       "height": "100%",
       "scroll": true
-    }
+    },
+  "toc2": {
+    "toc_sidebar": false,
+    "toc_position": {
+      "height": "734px",
+      "width": "360px",
+      "left": "0px",
+      "top": "200px"
+    },
+    "toc_cell": false,
+    "toc_window_display": false,
+    "navigate_menu": false
+  }
 }

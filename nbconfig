@@ -1,0 +1,2 @@
+# Read config for jupyter notebooks from ./.jupyter/nbconfig
+JUPYTER_CONFIG_DIR=.jupyter
