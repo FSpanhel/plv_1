@@ -1,2 +1,3 @@
 # Read config for jupyter notebooks from ./.jupyter/nbconfig
+# Use when running `uv run --env-file nbconfig jupyter notebook`
 JUPYTER_CONFIG_DIR=.jupyter
