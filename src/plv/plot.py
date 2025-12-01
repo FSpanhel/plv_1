@@ -788,9 +788,17 @@ class SimARSimple:
             description='a'
         )
         widget["n"] = ipywidgets.IntSlider(min=100, max=1000, step=100, description="T")
-        widget["r"] = ipywidgets.IntSlider(
-            value=1, min=1, max=1001, step=50, description="R"
+
+        values = [1, 2, 3, 5, 10, 50, 100, 500, 1000]
+        widget["r"] = ipywidgets.SelectionSlider(
+            options=values,
+            description='R',
+            continuous_update=False
         )
+
+        # widget["r"] = ipywidgets.IntSlider(
+        #    value=1, min=1, max=1001, step=10, description="R"
+        # )
 
         @interact(a=widget["a"], n=widget["n"], r=widget["r"])
         def update(a, n, r):
