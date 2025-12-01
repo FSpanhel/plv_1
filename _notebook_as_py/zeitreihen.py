@@ -13,16 +13,11 @@
 #     name: python3
 # ---
 
-# %% [markdown] slideshow={"slide_type": "slide"}
+# %% [markdown] slideshow={"slide_type": "skip"}
 # **Anmerkungen zur Bedienung der interaktiven Präsentation**
 #
-# - Die Vortragspräsentation ist als interaktive [Rise](https://rise.readthedocs.io/en/latest/) Präsentation konzeptioniert.
-#
-# - Um die interaktive Präsentation zu starten, öffnen Sie bitte die URL https://tinyurl.com/fs-plv1 in ihrem Browser.
-# <!-- oder scannen den QR Code -> kann ja das dann nicht bedienen? -->
-# - Es kann ein wenig dauern, bis die Präsentation gestartet wird.
-# - Falls die Präsentation nicht automatisch startet und Sie ein Jupyter notebook sehen, bitte laden Sie die Seite neu.
-# - Die interaktive Präsentation kann mittels der Navigationspfeile oder wie folgt bedient werden:
+# - Diese Präsentation ist als interaktive [Rise](https://rise.readthedocs.io/en/latest/) Präsentation konzeptioniert.
+# - Die interaktive Präsentation kann mittels der Navigationspfeile unten rechts oder wie folgt bedient werden:
 #     - `Leertaste`: Eine Folie weiter.
 #     - `Hochstelltaste + Leertaste`: Eine Folie zurück.
 #     - `Strg + Enter`: Laden eines interaktiven Plots.
@@ -31,11 +26,9 @@
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # <div align="center" style="font-size:60px;">
-# Probelehrveranstaltung für die Professur für Angewandte Mathematik mit Schwerpunkt Statistical Learning
+# Einführung in Zeitreihenprozesse
 # <br><br>
-# Stationarität von Zeitreihen mit Anwendung an einem praktischen Beispiel
-# <br><br>
-# Dr. Fabian Spanhel
+# Prof. Dr. Fabian Spanhel
 # <div/>
 #     
 # <div align="left" style="font-size:16px;">
@@ -54,7 +47,8 @@
 #   <div style="flex: 30; padding: 100px; font-size: 25px;">
 #     <ol style="margin: 0; padding: 0">
 #       <li>Die <strong>Inflationsrate</strong> ist die prozentuale Veränderung der Verbraucherpreise zum Vorjahresmonat.</li>
-#       <li>Aufgrund mehrerer Krisen ist die <strong>Inflationsrate</strong> seit 2 Jahren auf den höchsten Stand seit der Wiedervereinigung gestiegen.</li>
+#       <li>Aufgrund mehrerer Krisen ist die <strong>Inflationsrate</strong> seit 2 Jahren auf den höchsten Stand seit der Wiedervereinigung gestiegen (Stand: Ende 2022).</li>
+#       <li>Wie können wir die Inflationsrate vorhersagen? </li>
 #     </ol>
 #   </div>
 # </div>
@@ -99,7 +93,7 @@ from plv.plot import data_vs_process
 data_vs_process(figsize=(14, 6.5))
 
 # %% [markdown] slideshow={"slide_type": "slide"}
-# # Stationarität
+# # Kovarianz-Stationarität und -Ergodizität
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # <br>
@@ -111,7 +105,7 @@ data_vs_process(figsize=(14, 6.5))
 # -->
 # <!-- - Es gibt zwei Definition von Stationarität, die Klasse der stochastischen Prozess einschränken.
 # -->
-# - Wir konzentieren uns hier auf die sogenannte **schwache Stationarität**.
+# - Wir konzentieren uns zuerst auf die sogenannte **schwache Stationarität** bzw. **Kovarianz-Stationarität**.
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # <blockquote style="width: auto; background-color: 
@@ -132,7 +126,7 @@ data_vs_process(figsize=(14, 6.5))
 # </blockquote>
 
 # %% [markdown] slideshow={"slide_type": "slide"}
-# **Der einfachste (schwach) stationäre Prozess**
+# **Der einfachste schwache stationäre Prozess**
 # <br><br>
 #
 # <blockquote style="width: auto; background-color: 
@@ -149,6 +143,123 @@ data_vs_process(figsize=(14, 6.5))
 # 2. $Var[U_t] = \sigma^2_U \in \mathbb{R}$
 # 3. $Cov[U_t, U_h] = 0$
 # </blockquote>
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# **Warum brauchen wir Schwache Stationarität?**
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# $E[Y_t] = E[Y_{t-h}] \in \mathbb{R} $ ist notwendig, damit $\bar{Y} := \frac{1}{T}\sum_{t=1}^TY_t \stackrel{a.s.}{\to} E[Y_t]$ für $T \to \infty$ überhaupt erst möglich ist.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Ohne Schwache Stationarität kann man zwar $\bar{Y}$ berechnen, aber was das bedeutet ist unklar.
+#
+# Um den Erwartungwert $E[Y_t]$ der Zufallsvariable $Y_t$ eines nicht schwach stationären Prozess zu schätzen, können wir nur die eine Beobachtung $Y_t$ benutzen.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# Beispiel: 
+# Sei $(Y_t)_{t\in \mathbb{Z}}$  definiert durch
+# $$
+# Y_t =
+# \begin{cases}
+# -1, & \text{wenn } t \text{ gerade ist},\\[6pt]
+#  1, & \text{wenn } t \text{ ungerade ist}.
+# \end{cases}
+# $$
+# Dann ist 
+# $$
+# E[Y_t] =
+# \begin{cases}
+# -1, & \text{wenn } t \text{ gerade ist},\\[6pt]
+#  1, & \text{wenn } t \text{ ungerade ist}.
+# \end{cases}
+# $$
+# aber $\bar{Y} \stackrel{a.s.}{\to} 0$.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# $Cov[Y_t, Y_{t-h}] = \gamma(h) \in \mathbb{R}$ für alle $t, h \in \mathbb{Z}$ ist notwendig, damit
+#
+# $$
+# \hat{\rho}(h)
+# = \displaystyle \sum_{t=h+1}^{T} (Y_t - \bar{Y})(Y_{t-h} - \bar{Y})
+# $$
+#
+# fast sicher gegen $Cov[Y_t,Y_{t-h}]$ konvergiert für $T \to \infty$.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# Ohne Schwache Stationarität kann man zwar $\hat{\rho}(h)$ berechnen, aber was das bedeutet ist unklar. In diesem Fall kann der Verlauf von $(\hat{\rho}_h)_{h\in \mathbb{N}}$ aber Hinweise auf die Gründe des Nichtvorliegens von Schwacher Stationarität geben:
+# - Wenn die Zeitreihe einen Trend aufweist, sind die Autokorrelationen für kleine Lags tendenziell groß und positiv.
+# - Wenn die Zeitreihe saisonale Muster hat, sind die Autokorrelationen bei den saisonalen Lags größer (also bei Vielfachen der saisonalen Periode).
+# - Wenn sowohl ein Trend als auch saisonale Muster vorhanden sind, beobachten wir eine Kombination dieser Effekte.
+#
+#
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# **Achtung**: Schwache Stationarität ist **notwendig**, damit $\bar{Y} \stackrel{a.s.}{\to} E[Y_t]$ und $\rho(h) \stackrel{a.s.}{\to} Cov[Y_t,Y_{t-h}]$, aber nicht **hinreichend**.
+#
+# D.h., es gibt schwache stationäre Prozess $(Y_t)_{t\in \mathbb{Z}}$ für die z.B.  $\bar{Y} \not\stackrel{a.s.}{\to} E[Y_t]$.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# **Beispiel**: Zweipunktmischung mit konstanten Pfaden
+#
+# Sei 
+# $$\mu =
+# \begin{cases}
+# -1, & \text{mit Wahrscheinlichkeit 0.5},\\[6pt]
+#  1, & \text{mit Wahrscheinlichkeit 0.5}.
+# \end{cases}
+# $$  
+#
+# und $(Y_t)_{t\in \mathbb{Z}}$  definiert durch $Y_t = \mu$ für alle $t$.
+#
+#
+# Das heißt:
+#
+# - Mit Wahrscheinlichkeit 0.5 ist die gesamte Realisation  
+#   $ Y_t = 1 $ für alle $ t $.
+# - Mit Wahrscheinlichkeit 0.5 ist die gesamte Realisation  
+#   $ X_t = -1 $ für alle $ t $.
+#   
+# Dann gilt, dass $E[Y_t] = 0$ und $Cov[Y_t, Y_{t-h}] = 1$ für alle $t$ und $h$, aber für $T \to \infty$ gilt:
+#
+# $$\bar{Y} \stackrel{a.s.}{\to}
+# \begin{cases}
+# -1, & \text{mit Wahrscheinlichkeit 0.5},\\[6pt]
+#  1, & \text{mit Wahrscheinlichkeit 0.5}.
+# \end{cases}
+# $$  
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# <blockquote style="width: auto; background-color: 
+#                    lightyellow; color: black; 
+#                    margin: 70px; 
+#                    padding: 20px; 
+#                    border: 3px solid #ccc;
+#                    margin-bottom: 0px;
+#                    margin-top: 10px
+#                    ">
+# Definition: (<strong>Kovarianz-Ergodizität</strong>)<br>
+# Ein schwach stationärer Prozess $(Y_t)_{t\in \mathbb{Z}}$ ist kovarianz-ergodisch $:\!\!\iff$ Für $T \to \infty$ gilt:
+# <br><br>
+# 1. $\bar{Y} \stackrel{a.s.}{\to} \mu$ <br>
+# 2. $\widehat{Cov}[Y_t, Y_{t-h}] \stackrel{a.s.}{\to}  \gamma(h) \in \mathbb{R}$
+# <br><br>
+# für alle $t, h \in \mathbb{Z}$.
+# </blockquote>
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# **Interpretation**:
+# 1) Der Mittelwert der Zeitreihen konvergiert fast sicher gegen den Erwartungswert von $Y_t$.
+# 2) $\hat{\rho}(h)$ ist ein stark konsistenter Schätzer für die Kovarianz zwischen den Zufallsvariablen $Y_t$ und $Y_{t-h}$. In diesem Sinne kann $\hat{\rho}(h)$ dann interpretiert werden.
+#
+# **Anmerkung**:
+# Damit ein Prozess kovarianz-ergodisch sein kann, darf die ACF Funktion nicht zu langsam abfallen.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# **Zusammenhang zu STL**: 
+# Das Ziel von STL ist, dass die Zeitreihen des Rests kovarianz-ergodisch bzw. schwach stationär ist, sofern nur die ersten beiden Momenten der Zeitreihen für die Schätzung einer Vorhersage benötigt werden.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# # AR(1) Prozesse
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # **Die Klasse der (linearen) AR(1) Prozesse**
@@ -175,7 +286,7 @@ data_vs_process(figsize=(14, 6.5))
 # - Wir bezeichnen diese Prozesse auch kurz als AR(1) Prozesse.
 #
 # - Die Zufallsvariable $Y_t$ ist also linear abhängig von der Zufallsvariable $Y_{t-1}$ davor und einem Zufallsfehler $U_t$.
-# - Frage: Ist $(Y_t)_{t\in \mathbb{Z}}$ (schwach) stationär?
+# - Frage: Ist $(Y_t)_{t\in \mathbb{Z}}$ (schwach) stationär (und ergodisch)?
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # **Simulation von Realisierungen eines AR(1) Prozesses**
@@ -198,13 +309,13 @@ data_vs_process(figsize=(14, 6.5))
 # print(y)
 # ```
 
-# %% cell_style="center" slideshow={"slide_type": "fragment"}
+# %% cell_style="center" hide_input=true slideshow={"slide_type": "fragment"}
 import numpy as np
 
 (c, a) = (0, 0.5)
 T = 10
 u = np.random.normal(size=T)
-y = np.zeros(T)
+y  = np.zeros(T)
 
 for t in range(T):
     y[t] = c + a * y[t-1] + u[t]
@@ -242,6 +353,7 @@ sim_ar(figsize=(16, 6), plot_mean_var=True)
 # Falls $|a| < 1$,  dann ist $(Y_t)_{t \in \mathbb{Z}}$ schwach stationär.
 # </blockquote>
 #
+# - In diesem Fall ist der Prozess auch kovarianz-ergodisch.
 # - Der Beweis dieses Theorems erfordert Kenntnisse der Maß- und Integrationstheorie.
 #
 # - Im Folgenden wird der Beweis nur skizziert.
@@ -262,7 +374,7 @@ sim_ar(figsize=(16, 6), plot_mean_var=True)
 # <!-- &#9888;&#65039; $X_h$ ist eine Zufallsvariable. -->
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
-# - Man kann zeigen, dass $\exists X \in L^2\colon X_h \stackrel{2}{\to} X$ falls die Annahmen des Theorems erfüllt sind und unter ihrer wiederholte Anwendung folgern, dass 
+# - Man kann zeigen, dass $\exists X \in L^2\colon X_h \stackrel{2}{\to} X:= \sum_{i=0}^{\infty}a^{i}U_{t-i}$ falls die Annahmen des Theorems erfüllt sind und folgern, dass 
 #
 #     $
 #     \begin{align*}
@@ -296,6 +408,20 @@ sim_ar(figsize=(16, 6), plot_mean_var=True)
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # # Praktische Anwendung: Modellierung und Prognose der Inflationsrate
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# <div style="display: flex; align-items: center; margin-top: -20px;">
+#   <div style="flex: 2; padding: 0px;">
+#      <img src="./figures/inflation.png" alt="Inflationsrate" style="width: 4200px; height: 620px;"/>
+#   </div>
+#   <div style="flex: 30; padding: 100px; font-size: 25px;">
+#     <ol style="margin: 0; padding: 0">
+#       <li>Die <strong>Inflationsrate</strong> ist die prozentuale Veränderung der Verbraucherpreise zum Vorjahresmonat.</li>
+#       <li>Aufgrund mehrerer Krisen ist die <strong>Inflationsrate</strong> seit 2 Jahren auf den höchsten Stand seit der Wiedervereinigung gestiegen (Stand: Ende 2022).</li>
+#       <li>Wie können wir die Inflationsrate vorhersagen? </li>
+#     </ol>
+#   </div>
+# </div>
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # <br>
@@ -339,13 +465,13 @@ forecast_inflation(figsize=(16, 5.4))
 %matplotlib ipympl
 forecast_inflation(dummy=True, figsize=(16, 5.4))
 
-# %% [markdown] slideshow={"slide_type": "slide"}
+# %% [markdown] slideshow={"slide_type": "skip"}
 # # Zusammenfassung
 # <br>
 #
 # - Wir haben den Zusammenhang zwischen einem Zeitreihenprozess und -daten illustriert.
 #
-# - Wir haben die Definition der (schwache) Stationarität kennen gelernt.
+# - Wir haben die Definition der (schwachen) Stationarität kennen gelernt.
 # - Wir haben den (linearen) AR(1) Prozess kennengelernt und untersucht wann er stationär ist.
 # - Durch eine praktische Anwendung des AR(1) Prozess anhand der Modellierung der Inflationsrate haben wir das Konzept der Stationarität weiter vertieft und kritisch hinterfragt.
 #
