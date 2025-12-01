@@ -1,13 +1,13 @@
 [project]
 name = "azr"
-version = "0.1.0"
+version = "1.0.0"
 description = "Slides used for the module Angewandte Zeitreihen at the Munich University of Applied Sciences"
 readme = "README.md"
 authors = [
     { name = "Spanhel, Fabian", email = "spanhel@hm.edu" }
 ]
 requires-python = "==3.11.*"
-# uv run jupyter notebook --no-browser
+
 dependencies = [
     "pandas",
     "matplotlib",
