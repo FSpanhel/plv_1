@@ -25,6 +25,9 @@
 #     - Falls ein interaktive Plot bei Ausführung einer Code Zelle nicht richtig positioniert ist, deaktiviere und aktiviere Sie die Präsentation indem sie zwei Mal `Alt + r` drücken.
 
 # %% [markdown] slideshow={"slide_type": "slide"}
+#
+
+# %% [markdown] slideshow={"slide_type": "slide"}
 # <div align="center" style="font-size:60px;">
 # Einführung in Zeitreihenprozesse
 # <br><br>
@@ -148,12 +151,20 @@ data_vs_process(figsize=(14, 6.5))
 # **Warum brauchen wir Schwache Stationarität?**
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
-# $E[Y_t] = E[Y_{t-h}] \in \mathbb{R} $ ist notwendig, damit $\bar{Y} := \frac{1}{T}\sum_{t=1}^TY_t \stackrel{a.s.}{\to} E[Y_t]$ für $T \to \infty$ überhaupt erst möglich ist.
+# - Wenn wir zu einem Zeitpunkt $t$ mehrere unabhängige Realisierungen $(y_{t,1}, \ldots, y_{t, N})$ der Zufallsvariable $Y_t$ beobachten könnten, könnten wir den Erwartungswert $E[Y_t]$ durch $\bar{Y}_{t, N} := \frac{1}{N}\sum_{i=1}^N Y_{t,i}$ schätzen.
+# - Unter Regularitätsannahmen gilt dann, $\bar{Y}_{t, N} \stackrel{a.s.}{\to} E[Y_t]$ für $N \to \infty$, d.h., $\bar{Y}_{t, N}$ konvergiert fast sicher gegen $E[Y_t]$.
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
-# Ohne Schwache Stationarität kann man zwar $\bar{Y}$ berechnen, aber was das bedeutet ist unklar.
+# - In der Praxis beobachten wird zu einem Zeitpunkt aber nur eine Realisierung, d.h, wir haben die Daten 
 #
-# Um den Erwartungwert $E[Y_t]$ der Zufallsvariable $Y_t$ eines nicht schwach stationären Prozess zu schätzen, können wir nur die eine Beobachtung $Y_t$ benutzen.
+# $$(y_1, \ldots, y_T) := (y_{1,1}, \ldots, y_{T, 1})$$
+#
+# - Um den Erwartungwert $E[Y_t]$ der Zufallsvariable $Y_t$ eines nicht schwach stationären Prozess zu schätzen, können wir nur die eine Beobachtung $\bar{Y}_{t, 1} = Y_t$ benutzen.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# - Was für eine Bedeutung hat $\bar{Y}_T := \frac{1}{T}\sum_{t=1}^TY_t$, der Mittelwert **über die Zeit**?
+# - Ohne Schwache Stationarität kann man zwar $\bar{Y}_T$ berechnen, aber was das bedeutet ist unklar.
+# - Wenn $E[Y_t]$ aber nicht von der Zeit abhängt, könnte dann $\bar{Y}_T := \frac{1}{T}\sum_{t=1}^TY_t \stackrel{a.s.}{\to} E[Y_t]$ für $T \to \infty$ gelten? Also können wir den zeitkonstanten Erwartungswert **zu einem Zeitpunkt** mit dem Mittelwert **über die Zeit** schätzen?
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # Beispiel: 
@@ -173,7 +184,7 @@ data_vs_process(figsize=(14, 6.5))
 #  1, & \text{wenn } t \text{ ungerade ist}.
 # \end{cases}
 # $$
-# aber $\bar{Y} \stackrel{a.s.}{\to} 0$.
+# aber $\bar{Y}_T \stackrel{a.s.}{\to} 0$.
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # $Cov[Y_t, Y_{t-h}] = \gamma(h) \in \mathbb{R}$ für alle $t, h \in \mathbb{Z}$ ist notwendig, damit
@@ -294,7 +305,7 @@ data_vs_process(figsize=(14, 6.5))
 #
 # - Wie können wir $T$ Realisierungen eines AR(1) Prozess $Y_t = c + a Y_{t-1} + U_t$ generieren?
 
-# %% [markdown] slideshow={"slide_type": "notes"}
+# %% [markdown] slideshow={"slide_type": "fragment"}
 # ```python
 # import numpy as np
 #
@@ -423,7 +434,7 @@ sim_ar(figsize=(16, 6), plot_mean_var=True)
 #   </div>
 # </div>
 
-# %% [markdown] slideshow={"slide_type": "fragment"}
+# %% [markdown] slideshow={"slide_type": "slide"}
 # <br>
 #
 # - Im Folgenden schätzen wir AR(1) Prozesse mittels des Kleinsten Quadrate Schätzers für mehrere "in-sample" Zeiträume.
@@ -465,7 +476,7 @@ forecast_inflation(figsize=(16, 5.4))
 %matplotlib ipympl
 forecast_inflation(dummy=True, figsize=(16, 5.4))
 
-# %% [markdown] slideshow={"slide_type": "skip"}
+# %% [markdown] slideshow={"slide_type": "slide"}
 # # Zusammenfassung
 # <br>
 #
