@@ -267,7 +267,7 @@ data_vs_process(figsize=(14, 6.5))
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # **Zusammenhang zu STL**: 
-# Das Ziel von STL ist, dass die Zeitreihen des Rests kovarianz-ergodisch bzw. schwach stationär ist, sofern nur die ersten beiden Momenten der Zeitreihen für die Schätzung einer Vorhersage benötigt werden.
+# Eine STL-Zerlegung ist dann gut, wenn die Zeitreihe des Rests kovarianz-ergodisch bzw. schwach stationär ist (sofern nur die ersten beiden Momenten der Zeitreihen für die Schätzung einer Vorhersage benötigt werden).
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # # AR(1) Prozesse
